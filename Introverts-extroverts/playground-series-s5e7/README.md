@@ -4,10 +4,22 @@ using the data of [Kaggle Competition](https://www.kaggle.com/competitions/playg
 
 The best result was **XGBoost using Bagging** and no transformations are needed on the data, so it can include datapoints with NaN and unscaled values.
 
-### Accuracy:
-Score: 0.975708
+Scaling (MinMaxScaler) and class balancing (SMOTEENN) are steps of a Pipeline, so they are fitted only with training data in every cross-validation fold and never see the validation or holdout data.
 
-Private score: 0.968421
+### Results
+Holdout split (35% of `train.csv`, never used for training). Classes are imbalanced (74% Extrovert), so the minority class metrics are reported:
+
+| Metric | Bagging XGBoost |
+|---|---|
+| Accuracy | 0.968 |
+| F1 (Introvert) | 0.938 |
+| Precision / Recall (Introvert) | 0.937 / 0.940 |
+| ROC AUC | 0.968 |
+| 5-fold CV F1 (Introvert) | 0.939 ± 0.007 |
+
+### Kaggle score (accuracy)
+- Public score: 0.975708
+- Private score: 0.968421
 
 ## Environment
 - Python 3.11.13
